@@ -34,6 +34,14 @@ Runs a comprehensive UI, responsive, and accessibility audit on a target URL.
 - `url` *(string, required)*: Public URL of the web page to audit.
 - `viewport` *(string, optional)*: Target screen preset (`desktop`, `tablet`, `mobile`).
 
+### `check_responsive_and_accessibility`
+Checks a web page for responsive layout issues (such as horizontal overflow on mobile) and basic accessibility problems like missing alt text, unlabeled buttons, or missing H1 headings.
+
+**Parameters:**
+- `url` *(string, required)*: Public URL of the web page to audit.
+- `viewport` *(string, optional)*: Target screen preset (`desktop`, `tablet`, `mobile`).
+
+
 ## License
 
 MIT

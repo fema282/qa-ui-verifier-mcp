@@ -27,7 +27,7 @@ Add the following configuration to your MCP client (`claude_desktop_config.json`
 
 ## Available Tools
 
-### `audit_ui` (update with your exact tool name)
+### `audit_live_page`
 Runs a comprehensive UI, responsive, and accessibility audit on a target URL.
 
 **Parameters:**

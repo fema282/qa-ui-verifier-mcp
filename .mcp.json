@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "qa-ui-verifier": {
+      "type": "http",
+      "url": "https://qa-ui-verifier.mcpize.run",
+      "headers": {
+        "Authorization": "Bearer YOUR_MCPIZE_API_KEY"
+      }
+    }
+  }
+}

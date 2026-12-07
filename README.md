@@ -1,21 +1,22 @@
 # QA & UI Verifier MCP Server
 
-Automated visual, responsive, and accessibility UI auditing server powered by Playwright and the Model Context Protocol (MCP).
+Remote Model Context Protocol (MCP) server powered by headless Chromium and Playwright for automated live web page auditing, SEO metadata inspection, and runtime error detection.
 
 ## Features
 
-- **Visual Inspection:** Captures full-page or viewport screenshots to detect layout shifts, overlapping elements, and rendering bugs.
-- **Responsive Testing:** Validates UI behavior across desktop, tablet, and mobile viewports.
-- **Accessibility Auditing:** Checks semantic structure, contrast issues, missing alt attributes, and ARIA compliance.
+- **Live HTTP & Render Verification:** Navigates target URLs in a real headless Chromium browser to verify HTTP status codes and page titles.
+- **SEO & OpenGraph Auditing:** Checks for missing `metaDescription`, `ogTitle`, and `ogDescription` tags.
+- **Runtime Diagnostics:** Captures JavaScript `consoleErrors` and `failedRequests` during page load.
 
 ## Connection Setup
 
-Add the following configuration to your MCP client (`claude_desktop_config.json`, `.cursor/mcp.json`, or VS Code MCP settings) using your MCPize API key:
+Add the following configuration to your MCP client (`.mcp.json`, `claude_desktop_config.json`, or `.cursor/mcp.json`) and replace `YOUR_MCPIZE_API_KEY` with your key from [MCPize](https://mcpize.com):
 
 ```json
 {
   "mcpServers": {
     "qa-ui-verifier": {
+      "type": "http",
       "url": "[https://qa-ui-verifier.mcpize.run](https://qa-ui-verifier.mcpize.run)",
       "headers": {
         "Authorization": "Bearer YOUR_MCPIZE_API_KEY"
@@ -28,19 +29,27 @@ Add the following configuration to your MCP client (`claude_desktop_config.json`
 ## Available Tools
 
 ### `audit_live_page`
-Runs a comprehensive UI, responsive, and accessibility audit on a target URL.
+
+Audits a live web page in headless Chromium and returns HTTP status, SEO metadata, console errors, and failed network requests.
 
 **Parameters:**
-- `url` *(string, required)*: Public URL of the web page to audit.
-- `viewport` *(string, optional)*: Target screen preset (`desktop`, `tablet`, `mobile`).
+- `url` (`string`, required): Full public URL of the web page to audit (e.g., `https://www.example.com`).
 
-### `check_responsive_and_accessibility`
-Checks a web page for responsive layout issues (such as horizontal overflow on mobile) and basic accessibility problems like missing alt text, unlabeled buttons, or missing H1 headings.
-
-**Parameters:**
-- `url` *(string, required)*: Public URL of the web page to audit.
-- `viewport` *(string, optional)*: Target screen preset (`desktop`, `tablet`, `mobile`).
-
+**Example Output:**
+```json
+{
+  "url": "[https://www.example.com](https://www.example.com)",
+  "status": 200,
+  "title": "Example Domain",
+  "seo": {
+    "metaDescription": "Missing",
+    "ogTitle": "Missing",
+    "ogDescription": "Missing"
+  },
+  "consoleErrors": [],
+  "failedRequests": []
+}
+```
 
 ## License
 

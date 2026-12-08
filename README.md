@@ -51,6 +51,14 @@ Audits a live web page in headless Chromium and returns HTTP status, SEO metadat
 }
 ```
 
+## Connection & Testing Notes
+
+- **Transport:** `Streamable HTTP` (legacy `SSE` is not supported).
+- **Protocol Version:** `2025-11-25` (default in Glama MCP Gateway) or `2025-03-26` (if connecting manually via MCP Inspector).
+- **Authentication:** Sign in directly with **OAuth 2.1** in Glama, or pass a `Bearer` API key in the `Authorization` header.
+
+> **Hosted Access & Examples:** You can get a free-tier API key, copy ready-to-use client configurations, and see sample tool payloads on the [QA & UI Verifier listing on MCPize](https://mcpize.com/mcp/qa-ui-verifier).
+
 ## License
 
 MIT

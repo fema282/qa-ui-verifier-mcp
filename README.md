@@ -59,6 +59,10 @@ Audits a live web page in headless Chromium and returns HTTP status, SEO metadat
 
 > **Hosted Access & Examples:** You can get a free-tier API key, copy ready-to-use client configurations, and see sample tool payloads on the [QA & UI Verifier listing on MCPize](https://mcpize.com/mcp/qa-ui-verifier).
 
+## Privacy & Data Handling
+
+Requests are processed ephemerally in an isolated headless Chromium session solely to audit the requested public URL and return diagnostic JSON. No page contents, browsing history, or user credentials are stored, logged, or shared with third parties.
+
 ## License
 
 MIT
